@@ -1182,7 +1182,13 @@ async def replace_file_content(http_request: Request, request: ReplaceRequest, f
         if count == 0:
             raise HTTPException(
                 status_code=400,
-                detail=f"Target string not found: {chunk.target[:100]!r}",
+                detail=(
+                    f"Target string not found: {chunk.target[:100]!r}. "
+                    "`target` must be an exact substring of the file's current "
+                    "content. Re-read the file before retrying. To insert new "
+                    "content after an existing line, use that line as "
+                    "`target` and repeat it at the start of `replacement`."
+                ),
             )
         if count > 1 and not chunk.allow_multiple:
             raise HTTPException(
