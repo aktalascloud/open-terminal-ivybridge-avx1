@@ -5,7 +5,7 @@ Only currently applied maintainer differences from the exact official baseline a
 Mainstream-only commits, rejected proposals and reverted experiments are excluded.
 Коммиты самого mainstream, неприменённые предложения и отменённые эксперименты исключены.
 
-Official baseline: `31e77f21bb264a856cbcd46cb14e9b2c4f4e1662`. Downstream snapshot: `fe287a6f37f1e83c886e5524877e5aabe6ae791f`.
+Official baseline: `31e77f21bb264a856cbcd46cb14e9b2c4f4e1662`. Downstream snapshot: `18df63260b1ad46941c323bca33c4ac5c9f2a536`.
 Patches are already applied in this fork. Apply `series` only to a clean checkout of that exact baseline.
 В этом форке патчи уже применены. `series` предназначен только для чистого checkout указанной базы.
 Apply the numbered patches in the order listed in `series`. Each row describes one topic.
@@ -21,7 +21,7 @@ Credential and OS-user identity isolation, managed authenticated readiness, boun
 | 3 | [03-document-comparison.patch](03-document-comparison.patch) | Extract text from office documents and compare files / Извлекает текст из офисных документов и сравнивает файлы. | 2 |
 | 4 | [04-chrome-proxy.patch](04-chrome-proxy.patch) | Adapt the Chrome proxy and verify browser access contracts / Адаптирует прокси Chrome и проверяет правила доступа к браузеру. | 2 |
 | 5 | [05-skills-paths.patch](05-skills-paths.patch) | Normalize skill metadata and resource paths / Нормализует метаданные навыков и пути к их ресурсам. | 1 |
-| 6 | [06-service-api.patch](06-service-api.patch) | Provide authenticated readiness, CLI CORS, MCP startup and bounded process log delivery / Добавляет проверку готовности с авторизацией, CORS для CLI, запуск MCP и ограниченную выдачу логов. | 14 |
+| 6 | [06-service-api.patch](06-service-api.patch) | Provide authenticated readiness, CLI CORS, MCP startup, bounded logs and file edit recovery hints / Добавляет проверку готовности с авторизацией, CORS для CLI, запуск MCP, ограничение логов и подсказку при ошибке правки файла. | 14 |
 | 7 | [07-localization-checks.patch](07-localization-checks.patch) | Check localization coverage in the portable package / Проверяет полноту переводов в переносимом пакете. | 1 |
 | 8 | [08-package-runtime.patch](08-package-runtime.patch) | Set Terminal package dependencies and container entry points / Настраивает зависимости Terminal и команды запуска контейнера. | 5 |
 | 9 | [09-portable-install.patch](09-portable-install.patch) | Provide portable build commands and the fork installer / Добавляет команды переносимой сборки и установщик. | 4 |

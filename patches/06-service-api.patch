@@ -777,7 +777,7 @@ index 02d032170fac7ed6fdc952a7a5b91a8aa9ef57b0..c171fa0fb77ee2085ded6ae46280dd7e
  
  if __name__ == "__main__":
 diff --git a/open_terminal/main.py b/open_terminal/main.py
-index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d43a29cfe 100644
+index b9e687e1db61a24d045a4a79c110465007e795b6..39723e7896edbcd639653fbe00b2f11505c37d50 100644
 --- a/open_terminal/main.py
 +++ b/open_terminal/main.py
 @@ -28,13 +28,15 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, UploadFile,
@@ -872,7 +872,22 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
  # ---------------------------------------------------------------------------
  # Config (capability discovery)
  # ---------------------------------------------------------------------------
-@@ -1249,13 +1272,13 @@ async def grep_search(
+@@ -1159,7 +1182,13 @@ async def replace_file_content(http_request: Request, request: ReplaceRequest, f
+         if count == 0:
+             raise HTTPException(
+                 status_code=400,
+-                detail=f"Target string not found: {chunk.target[:100]!r}",
++                detail=(
++                    f"Target string not found: {chunk.target[:100]!r}. "
++                    "`target` must be an exact substring of the file's current "
++                    "content. Re-read the file before retrying. To insert new "
++                    "content after an existing line, use that line as "
++                    "`target` and repeat it at the start of `replacement`."
++                ),
+             )
+         if count > 1 and not chunk.allow_multiple:
+             raise HTTPException(
+@@ -1249,13 +1278,13 @@ async def grep_search(
              try:
                  with open(file_path, "r", encoding="utf-8", errors="strict") as f:
                      for line_number, line in enumerate(f, 1):
@@ -888,7 +903,7 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
                                      }
                                  )
                                  if len(matches) >= max_results:
-@@ -1303,7 +1326,7 @@ async def grep_search(
+@@ -1303,7 +1332,7 @@ async def grep_search(
      "/files/matches",
      operation_id="match_files",
      summary="Search files by name and contents",
@@ -897,7 +912,7 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
      dependencies=[Depends(verify_api_key)],
      responses={
          400: {"description": "Blank query."},
-@@ -1337,6 +1360,8 @@ async def match_files(
+@@ -1337,6 +1366,8 @@ async def match_files(
  
      def _matches_sync():
          query_lower = query.lower()
@@ -906,7 +921,7 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
  
          def content_lines(path):
              with open(path, encoding="utf-8", errors="replace", newline="\n" if rg_matches is not None else None) as source:
-@@ -1357,17 +1382,22 @@ async def match_files(
+@@ -1357,17 +1388,22 @@ async def match_files(
                  score = (0 if name_lower == query_lower else 1 if name_lower.startswith(query_lower)
                      else 2 if query_lower in name_lower else 3 if query_lower in rel_lower else 4)
                  content_matches = []
@@ -934,7 +949,7 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
                                      if len(content_matches) >= MAX_CONTENT_MATCHES_PER_FILE:
                                          break
                      except (OSError, UnicodeError):
-@@ -1860,6 +1890,8 @@ async def execute(
+@@ -1860,6 +1896,8 @@ async def execute(
              # Lets windows opened by commands appear on the user's running desktop.
              env = {**desktop.command_env, **(request.env or {})}
  
@@ -943,7 +958,7 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
      runner = await create_runner(request.command, cwd, env, run_as_user=fs.username)
  
      process_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
-@@ -1883,7 +1915,7 @@ async def execute(
+@@ -1883,7 +1921,7 @@ async def execute(
          except asyncio.TimeoutError:
              pass
  
@@ -952,7 +967,7 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..324303b77e9e4ceae521ec347e38181d
          "id": process_id,
          "command": request.command,
          "cwd": cwd,
-@@ -1936,7 +1968,7 @@ async def get_status(
+@@ -1936,7 +1974,7 @@ async def get_status(
          except asyncio.TimeoutError:
              pass
  
