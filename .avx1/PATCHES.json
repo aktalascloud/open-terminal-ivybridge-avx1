@@ -85,5 +85,10 @@
     "id": "TERM-GIT-IDENTITY",
     "description": "Git/gh launched as another OS user cannot inherit the server GitHub token, credential directories or SSH/GPG agents. Preserve the ordinary single-user signed-in CLI and application environment. Resolve executables before entering a repository cwd, and run untracked-file counting through an isolated stdlib-only worker instead of importing from repository/PYTHONPATH. Existing realpath/actor ACL and literal pathspec guards retained.",
     "verification": "6 synthetic environment/process/path contracts including a real isolated stdlib worker against hostile local module names; no GitHub request, login or real actor switch.5 additional mocked browser proxy contracts cover header/cookie isolation, capabilities, redirects and bounded resource cleanup."
+  },
+  {
+    "id": "TERM-151",
+    "description": "Explain how to recover from a missing file replacement target while retaining HTTP 400 and existing update behavior.",
+    "url": "https://github.com/open-webui/open-terminal/pull/151"
   }
 ]
