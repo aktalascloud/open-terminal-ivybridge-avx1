@@ -1724,7 +1724,7 @@ async def archive_paths(
     task = asyncio.create_task(asyncio.to_thread(_build_zip))
     try:
         await asyncio.shield(task)
-        return TemporaryFileResponse(temporary, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{archive_name}.zip"'})
+        return TemporaryFileResponse(temporary, media_type="application/zip", filename=f"{archive_name}.zip")
     except BaseException:
         stop.set()
         await asyncio.gather(task, return_exceptions=True)
