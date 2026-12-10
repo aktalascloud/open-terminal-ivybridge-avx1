@@ -90,5 +90,10 @@
     "id": "TERM-151",
     "description": "Explain how to recover from a missing file replacement target while retaining HTTP 400 and existing update behavior.",
     "url": "https://github.com/open-webui/open-terminal/pull/151"
+  },
+  {
+    "id": "TERM-268",
+    "description": "Build the ZIP attachment filename through Starlette, preserving Unicode and existing ZIP stream cleanup.",
+    "url": "https://github.com/open-webui/open-terminal/pull/268"
   }
 ]
