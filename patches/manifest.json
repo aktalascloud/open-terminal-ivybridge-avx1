@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "terminal",
   "upstream": "31e77f21bb264a856cbcd46cb14e9b2c4f4e1662",
-  "snapshot_source": "18df63260b1ad46941c323bca33c4ac5c9f2a536",
-  "downstream_tree_without_patches": "d8f8295ff4491a4da8b70d8afa35bd385a235127",
+  "snapshot_source": "5a4ba7e7f12ffb975833e691b850ac107977049d",
+  "downstream_tree_without_patches": "6a199cae945c1f99211b8a3a8a2ecaed4d865ffc",
   "groups": [
     {
       "patch": "01-credential-isolation.patch",
@@ -78,7 +78,7 @@
         "open_terminal/utils/port.py",
         "open_terminal/utils/runner.py"
       ],
-      "sha256": "627d02fb5e4c7dc840ab918f479ec351c14cc435162a73bd8c9cfdb11755b580"
+      "sha256": "6f39640a90b57e514ef8bdc5ed0e9e31bb6a1cd86da5bdabdec8e9bc11dbb3d2"
     },
     {
       "patch": "07-localization-checks.patch",
@@ -146,7 +146,7 @@
         ".avx1/PATCHES.json",
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "c82dc6462f6704c1f3643c43d1b4244eaabf3306450e8b835b6979962064be19"
+      "sha256": "72d69b333b71f87e0b39d7e60fe948323fdc33c2013a0338510c76011393076c"
     }
   ],
   "files": {
@@ -155,15 +155,15 @@
     "03-document-comparison.patch": "54b95662b86b3e934c4f0d4ce4b07886b68de123e157f63ea583147c004e0cbd",
     "04-chrome-proxy.patch": "885d3d35806e002455a50ec83520ad74d1728280ae5d8d4fa5313e51e521b060",
     "05-skills-paths.patch": "e0aa39a71281670d60cedb56a48f2c5acbab0d47861b5542e4205c52484d4665",
-    "06-service-api.patch": "627d02fb5e4c7dc840ab918f479ec351c14cc435162a73bd8c9cfdb11755b580",
+    "06-service-api.patch": "6f39640a90b57e514ef8bdc5ed0e9e31bb6a1cd86da5bdabdec8e9bc11dbb3d2",
     "07-localization-checks.patch": "f278c64394461714bfa19007835cbacbf07beaff1d30f5451f2b635aec51c921",
     "08-package-runtime.patch": "74c57937b0b2658957c68db679d211b38ebaef2f1d99dbfb2915606c4bed94d1",
     "09-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
     "10-ci-build.patch": "289528971f864fede07718ef88d62d8a32181cc855830c53b97a1b0178f69028",
     "11-project-docs.patch": "e767d3661ea2afdec62bf60a32982d4f5f4d134fb309bdb87769caab7fbd2bc4",
-    "12-fork-records.patch": "c82dc6462f6704c1f3643c43d1b4244eaabf3306450e8b835b6979962064be19",
+    "12-fork-records.patch": "72d69b333b71f87e0b39d7e60fe948323fdc33c2013a0338510c76011393076c",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
     "series": "94cec36ddda10ff816f5c448a4f40e3ea89dc28d2572ae3ec150b373a387ff94",
-    "README.md": "4f05bf917d225983a09ee860de53c6adfa20b9f219da0226d81d15eb0904a554"
+    "README.md": "e798e2657cf0a8b4b7bb0fcf2ee28067fad0941157ca859829c6424c98b7f38f"
   }
 }

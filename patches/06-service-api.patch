@@ -777,7 +777,7 @@ index 02d032170fac7ed6fdc952a7a5b91a8aa9ef57b0..c171fa0fb77ee2085ded6ae46280dd7e
  
  if __name__ == "__main__":
 diff --git a/open_terminal/main.py b/open_terminal/main.py
-index b9e687e1db61a24d045a4a79c110465007e795b6..39723e7896edbcd639653fbe00b2f11505c37d50 100644
+index b9e687e1db61a24d045a4a79c110465007e795b6..144523319d65619e30bc05dc1b991be12b5a3075 100644
 --- a/open_terminal/main.py
 +++ b/open_terminal/main.py
 @@ -28,13 +28,15 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request, UploadFile,
@@ -949,6 +949,15 @@ index b9e687e1db61a24d045a4a79c110465007e795b6..39723e7896edbcd639653fbe00b2f115
                                      if len(content_matches) >= MAX_CONTENT_MATCHES_PER_FILE:
                                          break
                      except (OSError, UnicodeError):
+@@ -1688,7 +1724,7 @@ async def archive_paths(
+     task = asyncio.create_task(asyncio.to_thread(_build_zip))
+     try:
+         await asyncio.shield(task)
+-        return TemporaryFileResponse(temporary, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="{archive_name}.zip"'})
++        return TemporaryFileResponse(temporary, media_type="application/zip", filename=f"{archive_name}.zip")
+     except BaseException:
+         stop.set()
+         await asyncio.gather(task, return_exceptions=True)
 @@ -1860,6 +1896,8 @@ async def execute(
              # Lets windows opened by commands appear on the user's running desktop.
              env = {**desktop.command_env, **(request.env or {})}

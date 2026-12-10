@@ -1,9 +1,9 @@
 diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
 new file mode 100644
-index 0000000000000000000000000000000000000000..5b7ea1a0694db904cf598a3910394c8db3d5503a
+index 0000000000000000000000000000000000000000..674a5391571f9904e2c70c45ad54f1f0be562fae
 --- /dev/null
 +++ b/.avx1/PATCHES.json
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,99 @@
 +[
 +  {
 +    "id": "TERM-001",
@@ -96,6 +96,11 @@ index 0000000000000000000000000000000000000000..5b7ea1a0694db904cf598a3910394c8d
 +    "id": "TERM-151",
 +    "description": "Explain how to recover from a missing file replacement target while retaining HTTP 400 and existing update behavior.",
 +    "url": "https://github.com/open-webui/open-terminal/pull/151"
++  },
++  {
++    "id": "TERM-268",
++    "description": "Build the ZIP attachment filename through Starlette, preserving Unicode and existing ZIP stream cleanup.",
++    "url": "https://github.com/open-webui/open-terminal/pull/268"
 +  }
 +]
 diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json
