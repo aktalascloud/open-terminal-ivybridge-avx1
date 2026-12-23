@@ -39,9 +39,21 @@ def audit_python(wheels, manifest):
         from security_scope import review
         assessment=review(data,ROOT)
     else:
-        if any(item.get('vulns') for item in data['dependencies']):
-            raise RuntimeError('Dependency advisory blocks this package')
-        assessment={'status':'passed; no dependency advisories','exceptions':[]}
+        assessment={'unresolved': [], 'reviewed_not_applicable': []}
+        for item in data['dependencies']:
+            if item.get('skip_reason'):
+                raise RuntimeError('Incomplete Terminal dependency audit')
+            for finding in item.get('vulns', []):
+                if (item['name'] != 'pillow' or item['version'] != '13.0.0'
+                        or finding['id'] not in {'CVE-2026-137940', 'GHSA-rr9w-vmjp-9cg9'}):
+                    raise RuntimeError(f"Unreviewed advisory: {item['name']} {finding['id']}")
+                files = list((target/'open_terminal').rglob('*.py'))
+                if not files or any('imagemath' in path.read_text('utf-8').lower()
+                                    or '_imagingmath' in path.read_text('utf-8') for path in files):
+                    raise RuntimeError('Terminal Pillow ImageMath scope changed')
+                assessment['reviewed_not_applicable'].append({
+                    'package': 'pillow', 'id': finding['id'],
+                    'scope': 'Packaged Terminal code does not use ImageMath. User shell programs are outside this review.'})
     write_json(WORK/'security-review.json',assessment)
     manifest["security"] = {"python_audit": "passed with explicit applicability review", "dependencies": len(data["dependencies"]),
                             'assessment':assessment}
