@@ -1,0 +1,32 @@
+diff --git a/open_terminal/agents/discovery.py b/open_terminal/agents/discovery.py
+index eac424e577e91378f71d1cf02c5071925e46150a..2f8009c2704f65632e8a263e83bb7da46684422a 100644
+--- a/open_terminal/agents/discovery.py
++++ b/open_terminal/agents/discovery.py
+@@ -2,6 +2,7 @@
+ 
+ import asyncio
+ import json
++import os
+ import time
+ 
+ from fastapi import HTTPException, Request
+@@ -15,6 +16,8 @@ refreshes: dict[tuple, asyncio.Task] = {}
+ 
+ async def probe(provider, fs, cwd=None):
+     """Probe the installed CLI's native protocol as the terminal's OS user."""
++    if provider == "cline" and os.environ.get("OPEN_TERMINAL_ALLOW_CLINE_DISCOVERY", "").lower() != "true":
++        raise HTTPException(409, "Automatic Cline discovery is disabled to protect the existing profile; enable it only for an explicitly chosen Cline environment.")
+     process, cwd = await sessions.spawn(
+         provider, fs, sessions.Start(request_id="discovery", cwd=cwd)
+     )
+@@ -60,7 +63,9 @@ async def discover(
+     if provider is not None and provider not in sessions.PROVIDERS:
+         raise HTTPException(400, "Unknown agent provider")
+     fs = get_filesystem(request)
+-    scope = (request.headers.get("x-user-id", "single"), fs.home, cwd)
++    # A project cwd must not change provider discovery or fragment its cache.
++    cwd = None if fs.username else os.path.expanduser("~")
++    scope = (request.headers.get("x-user-id", "single"), fs.home)
+ 
+     async def detect(provider, name):
+         try:

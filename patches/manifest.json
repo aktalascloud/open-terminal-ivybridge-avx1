@@ -4,26 +4,48 @@
   "ownership": "applied-downstream-only",
   "project": "terminal",
   "upstream": "31e77f21bb264a856cbcd46cb14e9b2c4f4e1662",
-  "snapshot_source": "509bc28f440a709c580fa9d24f41d4ab5a799cad",
-  "downstream_tree_without_patches": "e265be2bdf6fd55f5689057923602f2caa7293f1",
+  "snapshot_source": "c1a774a16ac30882734792458ff563ee0454d055",
+  "downstream_tree_without_patches": "46198df84375da43366898c184cef2de48e46dae",
   "groups": [
     {
-      "patch": "01-credential-isolation.patch",
+      "patch": "01-execute-pager.patch",
+      "description": "Avoid pager waits on non-interactive commands (#283), retaining local command handling / Отключает ожидание пейджера в командах, сохраняет локальное выполнение.",
+      "paths": [
+        "open_terminal/main.py"
+      ],
+      "sha256": "4783ba17f8e896a39439fe92d562ac6a0ca955e5b9ed272ed4adbf4cc52cec67"
+    },
+    {
+      "patch": "02-git-worktree.patch",
+      "description": "Treat bare repositories as ordinary folders (#301), preserving credential isolation / Обрабатывает голые репозитории как папки, сохраняет изоляцию ключей.",
+      "paths": [
+        "open_terminal/utils/git.py"
+      ],
+      "sha256": "e69a94ca03044e3c5c265a54ec27fe0b1df5fedb1d17cbda789cf4fe82732618"
+    },
+    {
+      "patch": "03-agent-home.patch",
+      "description": "Probe providers from home (#299) with Cline opt-in / Ищет модели из домашней папки, Cline только при явном включении.",
+      "paths": [
+        "open_terminal/agents/discovery.py"
+      ],
+      "sha256": "10bdf15a8b5e8888676b0013b40843515ccb7278b8e089a897a85c1a77e94f49"
+    },
+    {
+      "patch": "04-credential-isolation.patch",
       "description": "Remove host Git and SSH credentials from other OS users and require Cline discovery opt-in / Изолирует ключи Git и SSH между пользователями ОС и требует явного включения поиска Cline.",
       "paths": [
         ".avx1/test_agent_discovery_policy.py",
         ".avx1/test_git_contracts.py",
-        "open_terminal/agents/discovery.py",
         "open_terminal/agents/sessions.py",
         "open_terminal/env.py",
-        "open_terminal/utils/git.py",
         "open_terminal/utils/git_line_stats.py"
       ],
-      "sha256": "035fe07a6498d01e2f3f07bf2d5be9f31ed21624c0197de7175988970d8c3e22"
+      "sha256": "168aff99022301c5612a7b5165e873a3173b5813242ab794c857e69be69cf607"
     },
     {
-      "patch": "02-bounded-search.patch",
-      "description": "Limit filesystem traversal and keep Unicode search previews bounded / Ограничивает обход файлов и размер Unicode-фрагментов поиска.",
+      "patch": "05-bounded-search.patch",
+      "description": "Skip implicit bare repositories (#301). Пропускает голые репозитории. Limit filesystem traversal and keep Unicode search previews bounded / Ограничивает обход файлов и размер Unicode-фрагментов поиска.",
       "paths": [
         ".avx1/bench_search_cpu.py",
         ".avx1/test_search_contract.py",
@@ -31,10 +53,10 @@
         "open_terminal/utils/search.py",
         "open_terminal/utils/search_preview.py"
       ],
-      "sha256": "b15628743df07a83affda512ffcd51ca616b0cbb1b4dc7c9b20c514fa13d2dd8"
+      "sha256": "d54e89e0527a6c6717e26f1389f6f235dc47ca7d2e4f35dbc41d9aa2d4934dc7"
     },
     {
-      "patch": "03-document-comparison.patch",
+      "patch": "06-document-comparison.patch",
       "description": "Extract text from office documents and compare files / Извлекает текст из офисных документов и сравнивает файлы.",
       "paths": [
         "open_terminal/utils/documents.py",
@@ -43,7 +65,7 @@
       "sha256": "54b95662b86b3e934c4f0d4ce4b07886b68de123e157f63ea583147c004e0cbd"
     },
     {
-      "patch": "04-chrome-proxy.patch",
+      "patch": "07-chrome-proxy.patch",
       "description": "Adapt the Chrome proxy and verify browser access contracts / Адаптирует прокси Chrome и проверяет правила доступа к браузеру.",
       "paths": [
         ".avx1/test_browser_proxy_contracts.py",
@@ -52,7 +74,7 @@
       "sha256": "885d3d35806e002455a50ec83520ad74d1728280ae5d8d4fa5313e51e521b060"
     },
     {
-      "patch": "05-skills-paths.patch",
+      "patch": "08-skills-paths.patch",
       "description": "Normalize skill metadata and resource paths / Нормализует метаданные навыков и пути к их ресурсам.",
       "paths": [
         "open_terminal/utils/skills.py"
@@ -60,7 +82,7 @@
       "sha256": "e0aa39a71281670d60cedb56a48f2c5acbab0d47861b5542e4205c52484d4665"
     },
     {
-      "patch": "06-service-api.patch",
+      "patch": "09-service-api.patch",
       "description": "Provide authenticated readiness, CLI CORS, MCP startup, bounded logs and file edit recovery hints / Добавляет проверку готовности с авторизацией, CORS для CLI, запуск MCP, ограничение логов и подсказку при ошибке правки файла.",
       "paths": [
         ".avx1/test_cli_cors.py",
@@ -72,16 +94,15 @@
         "open_terminal/__init__.py",
         "open_terminal/__main__.py",
         "open_terminal/cli.py",
-        "open_terminal/main.py",
         "open_terminal/mcp_server.py",
         "open_terminal/utils/limits.py",
         "open_terminal/utils/port.py",
         "open_terminal/utils/runner.py"
       ],
-      "sha256": "6f39640a90b57e514ef8bdc5ed0e9e31bb6a1cd86da5bdabdec8e9bc11dbb3d2"
+      "sha256": "071559c0688ed62bc79ead8c13df4f55760cece30d5d71ec055f026001c96526"
     },
     {
-      "patch": "07-localization-checks.patch",
+      "patch": "10-localization-checks.patch",
       "description": "Check localization coverage in the portable package / Проверяет полноту переводов в переносимом пакете.",
       "paths": [
         ".avx1/test_locales.py"
@@ -89,7 +110,7 @@
       "sha256": "f278c64394461714bfa19007835cbacbf07beaff1d30f5451f2b635aec51c921"
     },
     {
-      "patch": "08-package-runtime.patch",
+      "patch": "11-package-runtime.patch",
       "description": "Pin pypdf 7.4.2, check Pillow usage in Terminal and set container entry points / Обновляет pypdf до 7.4.2, проверяет использование Pillow в Terminal и настраивает запуск контейнера.",
       "paths": [
         ".avx1/build.py",
@@ -102,7 +123,7 @@
       "sha256": "fa5256af1a5ecdd776ae571f7db64e082c44404dc59a1ab046d977b35c3c4272"
     },
     {
-      "patch": "09-portable-install.patch",
+      "patch": "12-portable-install.patch",
       "description": "Provide portable build commands and the fork installer / Добавляет команды переносимой сборки и установщик.",
       "paths": [
         ".avx1/Install.cmd",
@@ -113,7 +134,7 @@
       "sha256": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9"
     },
     {
-      "patch": "10-ci-build.patch",
+      "patch": "13-ci-build.patch",
       "description": "Pin toolchains and package inputs, and run the fork build and publication checks / Закрепляет инструменты и входы сборки, запускает проверки пакетов и публикации.",
       "paths": [
         ".avx1/android_sdk.py",
@@ -130,7 +151,7 @@
       "sha256": "f112885dddddd0e4d3bed915c0b98aeecb5a7184c5ac292612b8d5f1da58883f"
     },
     {
-      "patch": "11-project-docs.patch",
+      "patch": "14-project-docs.patch",
       "description": "Document fork setup, support and license terms / Описывает установку, поддержку и условия лицензирования форка.",
       "paths": [
         "LICENSE",
@@ -140,7 +161,7 @@
       "sha256": "e767d3661ea2afdec62bf60a32982d4f5f4d134fb309bdb87769caab7fbd2bc4"
     },
     {
-      "patch": "12-fork-records.patch",
+      "patch": "15-fork-records.patch",
       "description": "Record fork changes, upstream reviews and qualification measurements / Хранит журнал изменений, разбор upstream и результаты проверок.",
       "paths": [
         ".avx1/PATCHES.json",
@@ -150,20 +171,23 @@
     }
   ],
   "files": {
-    "01-credential-isolation.patch": "035fe07a6498d01e2f3f07bf2d5be9f31ed21624c0197de7175988970d8c3e22",
-    "02-bounded-search.patch": "b15628743df07a83affda512ffcd51ca616b0cbb1b4dc7c9b20c514fa13d2dd8",
-    "03-document-comparison.patch": "54b95662b86b3e934c4f0d4ce4b07886b68de123e157f63ea583147c004e0cbd",
-    "04-chrome-proxy.patch": "885d3d35806e002455a50ec83520ad74d1728280ae5d8d4fa5313e51e521b060",
-    "05-skills-paths.patch": "e0aa39a71281670d60cedb56a48f2c5acbab0d47861b5542e4205c52484d4665",
-    "06-service-api.patch": "6f39640a90b57e514ef8bdc5ed0e9e31bb6a1cd86da5bdabdec8e9bc11dbb3d2",
-    "07-localization-checks.patch": "f278c64394461714bfa19007835cbacbf07beaff1d30f5451f2b635aec51c921",
-    "08-package-runtime.patch": "fa5256af1a5ecdd776ae571f7db64e082c44404dc59a1ab046d977b35c3c4272",
-    "09-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
-    "10-ci-build.patch": "f112885dddddd0e4d3bed915c0b98aeecb5a7184c5ac292612b8d5f1da58883f",
-    "11-project-docs.patch": "e767d3661ea2afdec62bf60a32982d4f5f4d134fb309bdb87769caab7fbd2bc4",
-    "12-fork-records.patch": "72d69b333b71f87e0b39d7e60fe948323fdc33c2013a0338510c76011393076c",
+    "01-execute-pager.patch": "4783ba17f8e896a39439fe92d562ac6a0ca955e5b9ed272ed4adbf4cc52cec67",
+    "02-git-worktree.patch": "e69a94ca03044e3c5c265a54ec27fe0b1df5fedb1d17cbda789cf4fe82732618",
+    "03-agent-home.patch": "10bdf15a8b5e8888676b0013b40843515ccb7278b8e089a897a85c1a77e94f49",
+    "04-credential-isolation.patch": "168aff99022301c5612a7b5165e873a3173b5813242ab794c857e69be69cf607",
+    "05-bounded-search.patch": "d54e89e0527a6c6717e26f1389f6f235dc47ca7d2e4f35dbc41d9aa2d4934dc7",
+    "06-document-comparison.patch": "54b95662b86b3e934c4f0d4ce4b07886b68de123e157f63ea583147c004e0cbd",
+    "07-chrome-proxy.patch": "885d3d35806e002455a50ec83520ad74d1728280ae5d8d4fa5313e51e521b060",
+    "08-skills-paths.patch": "e0aa39a71281670d60cedb56a48f2c5acbab0d47861b5542e4205c52484d4665",
+    "09-service-api.patch": "071559c0688ed62bc79ead8c13df4f55760cece30d5d71ec055f026001c96526",
+    "10-localization-checks.patch": "f278c64394461714bfa19007835cbacbf07beaff1d30f5451f2b635aec51c921",
+    "11-package-runtime.patch": "fa5256af1a5ecdd776ae571f7db64e082c44404dc59a1ab046d977b35c3c4272",
+    "12-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
+    "13-ci-build.patch": "f112885dddddd0e4d3bed915c0b98aeecb5a7184c5ac292612b8d5f1da58883f",
+    "14-project-docs.patch": "e767d3661ea2afdec62bf60a32982d4f5f4d134fb309bdb87769caab7fbd2bc4",
+    "15-fork-records.patch": "72d69b333b71f87e0b39d7e60fe948323fdc33c2013a0338510c76011393076c",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "series": "94cec36ddda10ff816f5c448a4f40e3ea89dc28d2572ae3ec150b373a387ff94",
-    "README.md": "9fca5806dd81f6061601195631f8f201320290accfa124ffa9e45fa98eb317a0"
+    "series": "9f0dc7234b461f313b2063b60cb88a50f8a1909e6a0f33fc72ea3064b8fecc48",
+    "README.md": "0f7d6163306666c3e4ee44a24c4b75e7ebd0c127b562ce03466a5e23faf62f3d"
   }
 }
