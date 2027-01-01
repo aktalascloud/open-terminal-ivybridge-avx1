@@ -1,19 +1,31 @@
-# Open Terminal for Ivy Bridge · AVX1
+# Open Terminal · Windows x64 · AVX1
 
-[Русский](#русский) · [Release / Скачать](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/releases/tag/daily-20261117-3d956802) · [Guide / Документация](patches/README.md) · [Evidence / Данные](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/blob/d03cb1dca9aa481d0f78ab8743d94dd8edd33ce6/.avx1/measurements/latest.json) · [Upstream](https://github.com/open-webui/open-terminal)
-
-A standalone Windows service that exposes terminal and native agent tools to Open WebUI. It covers Ivy Bridge AVX1 and includes bounded output and identity-scoped tool results.
-
-**Quick start.** Extract the ZIP and run `Install.cmd`. For a source build, use `Build.cmd status` and `Build.cmd build` with Python 3.12+, Git and GitHub CLI. [Applied patches](patches/README.md).
-
-**Evidence.** The November 17 Windows release ships a 2.59 MB ZIP, with its SHA-256, exact source and patch links. Build records cover selected checks without needing model weights.
+[Скачать · Download](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/releases/latest) · [English](#english) · [Патчи · Patches](patches/README.md) · [Upstream](https://github.com/open-webui/open-terminal) · [License](LICENSE)
 
 ## Русский
 
-Отдельный сервис Windows для терминала и инструментов нативных агентов Open WebUI. Подходит для Ivy Bridge AVX1, ограничивает историю вывода и привязывает результаты инструментов к пользователю.
+Распакуйте ZIP и запустите `Install.cmd`. Подключите Terminal к WebUI по адресу сервиса с его ключом. Сервис запускается отдельно от Desktop.
 
-**Запуск.** Распакуйте ZIP и запустите `Install.cmd`. Для сборки из исходников выполните `Build.cmd status` и `Build.cmd build` с Python 3.12+, Git и GitHub CLI. [Патчи](patches/README.md).
+- `/execute` отключает постраничный вывод по умолчанию. Можно явно передать `PAGER` и `GIT_PAGER`.
+- Поиск ограничивает объём вывода и обрабатывает голые репозитории как папки. Модели агентов определяются из домашнего каталога пользователя.
+- Изоляция учётных данных, проверка владельца, совместимость MCP и сравнение документов. [Настройки](docs/configuration.md).
 
-**Проверка.** Windows-выпуск от 17 ноября поставляется ZIP размером 2,59 МБ. В выпуске указаны SHA-256, точные исходники и патчи. Для заявленных проверок сборки веса модели не нужны.
+## English
 
-[All projects / Все проекты](https://github.com/aktalascloud)
+Extract the ZIP and run `Install.cmd`. Connect WebUI using the service URL and its key. Terminal runs independently of Desktop.
+
+- `/execute` avoids pager waits by default and accepts explicit pager overrides.
+- Bounded search treats bare Git repositories as folders. Agent discovery starts from the user’s home directory.
+- User-scoped credentials and tool results, MCP and document comparison. [Configuration](docs/configuration.md).
+
+## Сборка · Build
+
+Python 3.12+, Git, GitHub CLI · `Build.cmd status` → `Build.cmd build`
+
+Патчи уже применены. Для воспроизведения начните с [официальной базы](https://github.com/open-webui/open-terminal/tree/31e77f21bb264a856cbcd46cb14e9b2c4f4e1662) и следуйте [порядку](patches/series). [Манифест](patches/manifest.json) содержит пути и SHA-256.
+
+Patches are already applied. Replay [series](patches/series) only on the pinned upstream commit. The manifest lists files and checksums.
+
+[Проверенный релиз · Verified release](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/releases/tag/daily-20270101-715a80a7) · [Source 715a80a73](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/tree/715a80a731bfbff4955ccd38a2692dbafc0e7cfe) · [CI](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/actions/runs/53110356150)
+
+SHA-256 · `3de589506c9dd4f251effa62b4769596af07582aa1b0564b94dae9b890923a6a`
