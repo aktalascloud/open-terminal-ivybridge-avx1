@@ -117,9 +117,9 @@ class GitRepository:
             await process.wait()
 
     async def detect(self):
-        code, output, error = await self.run("rev-parse", "--show-toplevel", check=False)
+        code, output, error = await self.run("-c", "safe.bareRepository=explicit", "rev-parse", "--show-toplevel", check=False)
         if code:
-            if "not a git repository" in error.lower():
+            if any(msg in error.lower() for msg in ("not a git repository", "safe.barerepository", "must be run in a work tree")):
                 return False
             raise HTTPException(400, error.strip() or "Git repository detection failed")
         self.root = self.checked_path(output.removesuffix("\n"))
