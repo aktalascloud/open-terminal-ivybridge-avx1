@@ -1,3 +1,16 @@
+diff --git a/.avx1/PATCHES.json b/.avx1/PATCHES.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..7406b37bb20036b4bb8601991fcaa7b7a276fad6
+--- /dev/null
++++ b/.avx1/PATCHES.json
+@@ -0,0 +1,7 @@
++[
++  {
++    "id": "series",
++    "description": "Use patches/series at the source commit in manifest.json. Порядок применения указан в patches/series на коммите сборки из manifest.json.",
++    "url": "https://github.com/aktalascloud/open-terminal-ivybridge-avx1/tree/avx1/patches"
++  }
++]
 diff --git a/LICENSE b/LICENSE
 index 16464a59e72f7b07c4f2ce3f6825ed101976ebdd..e554af0e0e71b2b3c222c18ae3821954ab2ae6b1 100644
 --- a/LICENSE
@@ -46,32 +59,34 @@ index 16464a59e72f7b07c4f2ce3f6825ed101976ebdd..e554af0e0e71b2b3c222c18ae3821954
 +OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 +SOFTWARE.
 diff --git a/README.md b/README.md
-index 96e7d893067b0bd32e648ff2ab0ecd07e0df184a..8385f9b133a7a0025399014b1d4e59d3d29cbbef 100644
+index 96e7d893067b0bd32e648ff2ab0ecd07e0df184a..b7b8a357a72d2e7ea731d0d66ebde2dc69065f5a 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,150 +1,19 @@
+@@ -1,150 +1,31 @@
 -# Open Terminal
-+# Open Terminal for Ivy Bridge · AVX1
++# Open Terminal · Windows x64 · AVX1
  
 -**A computer for your AI agents.** Run commands, search and manage files, execute code, and work with browsers and desktops through a self-hosted REST API. Connect it to [Open WebUI](https://github.com/open-webui/open-webui), or use it with your own tools.
-+[Русский](#русский) · [Release / Скачать](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/releases/tag/daily-20261117-3d956802) · [Guide / Документация](patches/README.md) · [Evidence / Данные](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/blob/d03cb1dca9aa481d0f78ab8743d94dd8edd33ce6/.avx1/measurements/latest.json) · [Upstream](https://github.com/open-webui/open-terminal)
++[Скачать · Download](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/releases/latest) · [English](#english) · [Патчи · Patches](patches/README.md) · [Upstream](https://github.com/open-webui/open-terminal) · [License](LICENSE)
  
 -[Documentation](https://docs.openwebui.com/features/open-terminal/) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/open-webui/open-terminal/issues)
-+A standalone Windows service that exposes terminal and native agent tools to Open WebUI. It covers Ivy Bridge AVX1 and includes bounded output and identity-scoped tool results.
++## Русский
  
 -[![Open Terminal in Open WebUI](https://docs.openwebui.com/assets/images/open-terminal-file-browser-54b7cab404a39c11532ca356b40ff6ed.png)](https://docs.openwebui.com/features/open-terminal/)
-+**Quick start.** Extract the ZIP and run `Install.cmd`. For a source build, use `Build.cmd status` and `Build.cmd build` with Python 3.12+, Git and GitHub CLI. [Applied patches](patches/README.md).
++Распакуйте ZIP и запустите `Install.cmd`. Подключите Terminal к WebUI по адресу сервиса с его ключом. Сервис запускается отдельно от Desktop.
  
 -[![PyPI](https://img.shields.io/pypi/v/open-terminal)](https://pypi.org/project/open-terminal/)
 -[![License](https://img.shields.io/github/license/open-webui/open-terminal)](LICENSE)
 -[![GitHub stars](https://img.shields.io/github/stars/open-webui/open-terminal?style=social)](https://github.com/open-webui/open-terminal)
-+**Evidence.** The November 17 Windows release ships a 2.59 MB ZIP, with its SHA-256, exact source and patch links. Build records cover selected checks without needing model weights.
++- `/execute` отключает постраничный вывод по умолчанию. Можно явно передать `PAGER` и `GIT_PAGER`.
++- Поиск ограничивает объём вывода и обрабатывает голые репозитории как папки. Модели агентов определяются из домашнего каталога пользователя.
++- Изоляция учётных данных, проверка владельца, совместимость MCP и сравнение документов. [Настройки](docs/configuration.md).
  
 -## Installation
-+## Русский
++## English
  
 -### Docker
-+Отдельный сервис Windows для терминала и инструментов нативных агентов Open WebUI. Подходит для Ivy Bridge AVX1, ограничивает историю вывода и привязывает результаты инструментов к пользователю.
++Extract the ZIP and run `Install.cmd`. Connect WebUI using the service URL and its key. Terminal runs independently of Desktop.
  
 -```bash
 -docker run -d --name open-terminal --restart unless-stopped \
@@ -80,10 +95,12 @@ index 96e7d893067b0bd32e648ff2ab0ecd07e0df184a..8385f9b133a7a0025399014b1d4e59d3
 -  -e OPEN_TERMINAL_API_KEY=your-secret-key \
 -  ghcr.io/open-webui/open-terminal:latest
 -```
-+**Запуск.** Распакуйте ZIP и запустите `Install.cmd`. Для сборки из исходников выполните `Build.cmd status` и `Build.cmd build` с Python 3.12+, Git и GitHub CLI. [Патчи](patches/README.md).
++- `/execute` avoids pager waits by default and accepts explicit pager overrides.
++- Bounded search treats bare Git repositories as folders. Agent discovery starts from the user’s home directory.
++- User-scoped credentials and tool results, MCP and document comparison. [Configuration](docs/configuration.md).
  
 -The API is available at `http://localhost:8000`, with interactive docs at [/docs](http://localhost:8000/docs). The volume keeps your files between container updates. Replace `your-secret-key` with your own key.
-+**Проверка.** Windows-выпуск от 17 ноября поставляется ZIP размером 2,59 МБ. В выпуске указаны SHA-256, точные исходники и патчи. Для заявленных проверок сборки веса модели не нужны.
++## Сборка · Build
  
 -| Image tag | Includes |
 -| --- | --- |
@@ -93,13 +110,17 @@ index 96e7d893067b0bd32e648ff2ab0ecd07e0df184a..8385f9b133a7a0025399014b1d4e59d3
 -| `slim` | Minimal Debian environment with git, curl, and jq |
 -| `alpine` | Minimal Alpine environment with git, curl, and jq |
 -| `openshift` | Minimal image for OpenShift restricted non-root policies |
--
++Python 3.12+, Git, GitHub CLI · `Build.cmd status` → `Build.cmd build`
+ 
 -Use `:agents` to run `codex` or `claude` from a terminal, signing in with your own account. See the [deployment guide](docs/deployment.md) for agent setup, image capabilities, custom packages, and updates.
--
++Патчи уже применены. Для воспроизведения начните с [официальной базы](https://github.com/open-webui/open-terminal/tree/31e77f21bb264a856cbcd46cb14e9b2c4f4e1662) и следуйте [порядку](patches/series). [Манифест](patches/manifest.json) содержит пути и SHA-256.
+ 
 -### Python
--
++Patches are already applied. Replay [series](patches/series) only on the pinned upstream commit. The manifest lists files and checksums.
+ 
 -Requires Python 3.11+.
--
++[Проверенный релиз · Verified release](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/releases/tag/daily-20270101-715a80a7) · [Source 715a80a73](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/tree/715a80a731bfbff4955ccd38a2692dbafc0e7cfe) · [CI](https://github.com/aktalascloud/open-terminal-ivybridge-avx1/actions/runs/53110356150)
+ 
 -```bash
 -# uv (replace your-secret-key)
 -uvx open-terminal@latest run --host 0.0.0.0 --port 8000 --api-key your-secret-key
@@ -209,7 +230,7 @@ index 96e7d893067b0bd32e648ff2ab0ecd07e0df184a..8385f9b133a7a0025399014b1d4e59d3
 -## License
 -
 -[MIT](LICENSE). Bundled third-party tools retain their own licenses and terms.
-+[All projects / Все проекты](https://github.com/aktalascloud)
++SHA-256 · `3de589506c9dd4f251effa62b4769596af07582aa1b0564b94dae9b890923a6a`
 diff --git a/SECURITY.md b/SECURITY.md
 index c20b303529a703ce9cc71fdf2a496ce641c06269..cc86e702f1ac18079178f7c41aa35e093e6605bd 100644
 --- a/SECURITY.md

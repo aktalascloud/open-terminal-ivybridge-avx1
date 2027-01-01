@@ -4,8 +4,8 @@
   "ownership": "applied-downstream-only",
   "project": "terminal",
   "upstream": "31e77f21bb264a856cbcd46cb14e9b2c4f4e1662",
-  "snapshot_source": "c1a774a16ac30882734792458ff563ee0454d055",
-  "downstream_tree_without_patches": "46198df84375da43366898c184cef2de48e46dae",
+  "snapshot_source": "2f3ecb6f870fd8476d95c696f6a104a6eae03232",
+  "downstream_tree_without_patches": "a0495535dec8e5db9ec9f6dbac2bb2eaa0efc876",
   "groups": [
     {
       "patch": "01-execute-pager.patch",
@@ -152,22 +152,22 @@
     },
     {
       "patch": "14-project-docs.patch",
-      "description": "Document fork setup, support and license terms / Описывает установку, поддержку и условия лицензирования форка.",
+      "description": "Setup, license and packaged index of applied patches / Инструкции, лицензия и указатель на патчи в пакете.",
       "paths": [
+        ".avx1/PATCHES.json",
         "LICENSE",
         "README.md",
         "SECURITY.md"
       ],
-      "sha256": "e767d3661ea2afdec62bf60a32982d4f5f4d134fb309bdb87769caab7fbd2bc4"
+      "sha256": "f3063dca4da6eb360395648f18bc0bc953daff880739ec911ed2b9aa5015a838"
     },
     {
-      "patch": "15-fork-records.patch",
-      "description": "Record fork changes, upstream reviews and qualification measurements / Хранит журнал изменений, разбор upstream и результаты проверок.",
+      "patch": "15-measurement-records.patch",
+      "description": "Archived measurements only, excluded from runtime / Архив замеров. Не меняет работу приложения.",
       "paths": [
-        ".avx1/PATCHES.json",
         ".avx1/measurements/latest.json"
       ],
-      "sha256": "72d69b333b71f87e0b39d7e60fe948323fdc33c2013a0338510c76011393076c"
+      "sha256": "4e836c22d18b7a6dc91828f7077ae3f250e3d7c5f936669b9d15224443c7752a"
     }
   ],
   "files": {
@@ -184,10 +184,10 @@
     "11-package-runtime.patch": "fa5256af1a5ecdd776ae571f7db64e082c44404dc59a1ab046d977b35c3c4272",
     "12-portable-install.patch": "a5f4c34a7c7c47f8f56c4bebdee4b03422237c66a6b0445f57c1f5d3aceeb4c9",
     "13-ci-build.patch": "f112885dddddd0e4d3bed915c0b98aeecb5a7184c5ac292612b8d5f1da58883f",
-    "14-project-docs.patch": "e767d3661ea2afdec62bf60a32982d4f5f4d134fb309bdb87769caab7fbd2bc4",
-    "15-fork-records.patch": "72d69b333b71f87e0b39d7e60fe948323fdc33c2013a0338510c76011393076c",
+    "14-project-docs.patch": "f3063dca4da6eb360395648f18bc0bc953daff880739ec911ed2b9aa5015a838",
+    "15-measurement-records.patch": "4e836c22d18b7a6dc91828f7077ae3f250e3d7c5f936669b9d15224443c7752a",
     ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
-    "series": "9f0dc7234b461f313b2063b60cb88a50f8a1909e6a0f33fc72ea3064b8fecc48",
-    "README.md": "0f7d6163306666c3e4ee44a24c4b75e7ebd0c127b562ce03466a5e23faf62f3d"
+    "series": "cabc839d2766046aa3f4dcd7905d45561f0ea51de6164aa3fecb0630fd7dad5a",
+    "README.md": "8bef48008cd17c3ef64f7ec95cedd5979fec2e508d7e34d91eb7ce797cc89237"
   }
 }

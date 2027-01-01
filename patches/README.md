@@ -5,7 +5,7 @@ Only currently applied maintainer differences from the exact official baseline a
 Mainstream-only commits, rejected proposals and reverted experiments are excluded.
 Коммиты самого mainstream, неприменённые предложения и отменённые эксперименты исключены.
 
-Official baseline: `31e77f21bb264a856cbcd46cb14e9b2c4f4e1662`. Downstream snapshot: `c1a774a16ac30882734792458ff563ee0454d055`.
+Official baseline: `31e77f21bb264a856cbcd46cb14e9b2c4f4e1662`. Downstream snapshot: `2f3ecb6f870fd8476d95c696f6a104a6eae03232`.
 Patches are already applied in this fork. Apply `series` only to a clean checkout of that exact baseline.
 В этом форке патчи уже применены. `series` предназначен только для чистого checkout указанной базы.
 Apply the numbered patches in the order listed in `series`. Each row describes one topic.
@@ -29,5 +29,5 @@ Credential and OS-user identity isolation, managed authenticated readiness, boun
 | 11 | [11-package-runtime.patch](11-package-runtime.patch) | Pin pypdf 7.4.2, check Pillow usage in Terminal and set container entry points / Обновляет pypdf до 7.4.2, проверяет использование Pillow в Terminal и настраивает запуск контейнера. | 6 |
 | 12 | [12-portable-install.patch](12-portable-install.patch) | Provide portable build commands and the fork installer / Добавляет команды переносимой сборки и установщик. | 4 |
 | 13 | [13-ci-build.patch](13-ci-build.patch) | Pin toolchains and package inputs, and run the fork build and publication checks / Закрепляет инструменты и входы сборки, запускает проверки пакетов и публикации. | 10 |
-| 14 | [14-project-docs.patch](14-project-docs.patch) | Document fork setup, support and license terms / Описывает установку, поддержку и условия лицензирования форка. | 3 |
-| 15 | [15-fork-records.patch](15-fork-records.patch) | Record fork changes, upstream reviews and qualification measurements / Хранит журнал изменений, разбор upstream и результаты проверок. | 2 |
+| 14 | [14-project-docs.patch](14-project-docs.patch) | Setup, license and packaged index of applied patches / Инструкции, лицензия и указатель на патчи в пакете. | 4 |
+| 15 | [15-measurement-records.patch](15-measurement-records.patch) | Archived measurements only, excluded from runtime / Архив замеров. Не меняет работу приложения. | 1 |

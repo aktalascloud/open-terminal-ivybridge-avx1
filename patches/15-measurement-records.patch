@@ -1,0 +1,11 @@
+diff --git a/.avx1/measurements/latest.json b/.avx1/measurements/latest.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..87ea693cc86686ee5c26c82b59af94a259bd1a07
+--- /dev/null
++++ b/.avx1/measurements/latest.json
+@@ -0,0 +1,5 @@
++{
++  "scope": "current selected checks; final package and deployment receipts are recorded after CI",
++  "inference_speedup_percent": null,
++  "model_required_for_build": false
++}
