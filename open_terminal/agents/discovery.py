@@ -63,7 +63,9 @@ async def discover(
     if provider is not None and provider not in sessions.PROVIDERS:
         raise HTTPException(400, "Unknown agent provider")
     fs = get_filesystem(request)
-    scope = (request.headers.get("x-user-id", "single"), fs.home, cwd)
+    # A project cwd must not change provider discovery or fragment its cache.
+    cwd = None if fs.username else os.path.expanduser("~")
+    scope = (request.headers.get("x-user-id", "single"), fs.home)
 
     async def detect(provider, name):
         try:
