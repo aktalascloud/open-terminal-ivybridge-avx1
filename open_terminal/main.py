@@ -1898,6 +1898,9 @@ async def execute(
 
     env = dict(env or {})
     env.setdefault("TERM", os.environ.get("TERM") or TERMINAL_TERM)
+    # Non-interactive commands have no reader to dismiss a pager.
+    env.setdefault("PAGER", "cat")
+    env.setdefault("GIT_PAGER", "cat")
     runner = await create_runner(request.command, cwd, env, run_as_user=fs.username)
 
     process_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
